@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>لوحة تحكم المالك — تطبيق محتوى</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F9FC;
+      --surface: #FFFFFF;
+      --surface-alt: #EEF3F9;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E5ECF4;
+      --blue: #2563EB;
+      --blue-soft: rgba(37, 99, 235, 0.10);
+      --emerald: #10B981;
+      --emerald-soft: rgba(16, 185, 129, 0.12);
+      --amber: #F59E0B;
+      --crimson: #E11D48;
+      --shadow: 0 18px 42px -18px rgba(15, 23, 42, 0.12);
+    }
+    html[data-theme="dark"] {
+      --bg: #0B1120;
+      --surface: #131C2E;
+      --surface-alt: #1B2740;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --border: #263554;
+      --blue: #3B82F6;
+      --blue-soft: rgba(59, 130, 246, 0.16);
+      --emerald: #10B981;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --shadow: 0 22px 50px -16px rgba(0, 0, 0, 0.6);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Tajawal', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 16px 48px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .lock-card {
+      max-width: 420px;
+      margin: 72px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .lock-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: 1.55rem; font-weight: 900; margin-bottom: 6px; }
+    p.sub { color: var(--muted); font-size: 0.94rem; margin-bottom: 18px; }
+    input[type="password"] {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1.1rem;
+      text-align: center;
+      letter-spacing: 0.25em;
+      outline: none;
+      margin-bottom: 12px;
+    }
+    input[type="password"]:focus { border-color: var(--blue); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 14px;
+      border: none;
+      background: var(--blue);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+    }
+    .btn-ghost {
+      width: auto;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      font-size: 0.88rem;
+    }
+    .err { color: var(--crimson); font-size: 0.88rem; font-weight: 700; margin-top: 10px; min-height: 20px; }
+    .hidden { display: none !important; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .stat-label { color: var(--muted); font-size: 0.86rem; font-weight: 700; margin-bottom: 6px; }
+    .stat-value { font-size: 1.95rem; font-weight: 900; line-height: 1.1; }
+    .stat-sub { color: var(--emerald); font-size: 0.8rem; font-weight: 700; margin-top: 6px; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .panel h2 { font-size: 1.1rem; font-weight: 800; margin-bottom: 14px; }
+    .bars {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
+      align-items: end;
+      height: 170px;
+      padding-top: 16px;
+    }
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+    .bar-val { font-size: 0.82rem; font-weight: 800; color: var(--blue); }
+    .bar-fill {
+      width: 100%;
+      max-width: 42px;
+      min-height: 8px;
+      border-radius: 10px 10px 4px 4px;
+      background: linear-gradient(180deg, var(--blue), #60A5FA);
+      transition: height 0.35s ease;
+    }
+    .bar-date { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 11px 10px; text-align: right; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 800; font-size: 0.85rem; }
+    @media (max-width: 780px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section id="lockScreen" class="lock-card">
+      <div class="lock-icon">🔒</div>
+      <h1>لوحة إحصائيات محتوى</h1>
+      <p class="sub">هذه الصفحة خاصة بمالك التطبيق فقط لمتابعة التحميلات والمستخدمين النشطين.</p>
+      <form id="pinForm">
+        <input id="pinInput" type="password" inputmode="numeric" placeholder="أدخل الرمز السري" autocomplete="off" />
+        <button class="btn" type="submit">دخول</button>
+      </form>
+      <div id="pinErr" class="err"></div>
+    </section>
+
+    <main id="dashboard" class="hidden">
+      <header class="topbar">
+        <div>
+          <h1>📊 لوحة تحكم المالك — محتوى</h1>
+          <p id="lastSync" style="color:var(--muted);font-size:0.88rem;">جاري جلب الإحصائيات المباشرة...</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="refreshBtn" class="btn btn-ghost" type="button">🔄 تحديث</button>
+          <button id="themeBtn" class="btn btn-ghost" type="button">🌙 المظهر</button>
+          <button id="lockBtn" class="btn btn-ghost" type="button">🔒 قفل</button>
+        </div>
+      </header>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">إجمالي تحميلات APK</div>
+          <div id="statDownloads" class="stat-value" style="color:var(--blue);">--</div>
+          <div id="statDownloadsSub" class="stat-sub">من GitHub Releases</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">النشطون اليوم (DAU)</div>
+          <div id="statDau" class="stat-value" style="color:var(--emerald);">--</div>
+          <div class="stat-sub">أجهزة فريدة اليوم (UTC)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">النشطون هذا الشهر (MAU)</div>
+          <div id="statMau" class="stat-value">--</div>
+          <div class="stat-sub">أجهزة فريدة خلال الشهر</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">التثبيتات النشطة الكلية</div>
+          <div id="statInstalls" class="stat-value">--</div>
+          <div id="statOpensSub" class="stat-sub">مرات الفتح: --</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>📈 نشاط المستخدمين خلال آخر 7 أيام</h2>
+        <div id="dauChart" class="bars"></div>
+      </section>
+
+      <section class="panel">
+        <h2>📦 تفاصيل التحميلات لكل إصدار</h2>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>الإصدار</th>
+                <th>الملف</th>
+                <th>الحجم</th>
+                <th>عدد التحميلات</th>
+                <th>تاريخ النشر</th>
+              </tr>
+            </thead>
+            <tbody id="releasesBody">
+              <tr><td colspan="5" style="color:var(--muted);">جاري التحميل...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const NAMESPACE = 'mohtawa-stats-iq-7f93a2';
+      const REPO = 'radaali123ra-crypto/mohtawa-app';
+      // SHA-256 of PIN "332026"
+      const EXPECTED_HASH = '37280fef689ee1a440ae3b390f39107148f4da36fbf60b3bc43e0edaa9e9c650';
+
+      const lockScreen = document.getElementById('lockScreen');
+      const dashboard = document.getElementById('dashboard');
+      const pinForm = document.getElementById('pinForm');
+      const pinInput = document.getElementById('pinInput');
+      const pinErr = document.getElementById('pinErr');
+
+      async function sha256(str) {
+        const buf = new TextEncoder().encode(str);
+        const hash = await crypto.subtle.digest('SHA-256', buf);
+        return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      async function getCounter(key) {
+        try {
+          const r = await fetch(`https://abacus.jasoncameron.dev/get/${NAMESPACE}/${key}`, { cache: 'no-store' });
+          if (!r.ok) return 0;
+          const j = await r.json();
+          return Number(j.value || 0);
+        } catch (_) { return 0; }
+      }
+
+      async function loadDashboard() {
+        const lastSync = document.getElementById('lastSync');
+        lastSync.textContent = 'جاري المزامنة...';
+
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        const todayKey = `dau_${now.getUTCFullYear()}_${pad(now.getUTCMonth() + 1)}_${pad(now.getUTCDate())}`;
+        const monthKey = `mau_${now.getUTCFullYear()}_${pad(now.getUTCMonth() + 1)}`;
+
+        const last7 = [];
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date(now.getTime() - i * 86400000);
+          const key = `dau_${d.getUTCFullYear()}_${pad(d.getUTCMonth() + 1)}_${pad(d.getUTCDate())}`;
+          const label = `${pad(d.getUTCDate())}/${pad(d.getUTCMonth() + 1)}`;
+          last7.push({ key, label });
+        }
+
+        const [releasesData, installs, dau, mau, opens, ...dayCounts] = await Promise.all([
+          fetch(`https://api.github.com/repos/${REPL}/releases`, { cache: 'no-store' })
+            .then(r => r.ok ? r.json() : [])
+            .catch(() => []),
+          getCounter('installs_total'),
+          getCounter(todayKey),
+          getCounter(monthKey),
+          getCounter('opens_total'),
+          ...last7.map(d => getCounter(d.key)),
+        ]);
+
+        let totalDl = 0;
+        const tbody = document.getElementById('releasesBody');
+        tbody.innerHTML = '';
+        if (Array.isArray(releasesData) && releasesData.length > 0) {
+          for (const rel of releasesData) {
+            const assets = Array.isArray(rel.assets) ? rel.assets : [];
+            const apk = assets.find(a => String(a.name || '').toLowerCase().endsWith('.apk')) || assets[0];
+            const count = apk ? Number(apk.download_count || 0) : 0;
+            totalDl += count;
+            const tr = document.createElement('tr');
+            const sizeMb = apk && apk.size ? (apk.size / (1024 * 1024)).toFixed(1) + ' MB' : '--';
+            const dateStr = (rel.published_at || rel.created_at || '').slice(0, 10);
+            tr.innerHTML = `
+              <td><strong>${rel.tag_name || '--'}</strong></td>
+              <td>${apk ? apk.name : 'بدون ملف'}</td>
+              <td>${sizeMb}</td>
+              <td><strong style="color:var(--blue);">${count}</strong></td>
+              <td>${dateStr}</td>
+            `;
+            tbody.appendChild(tr);
+          }
+        } else {
+          tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);">لم يتم نشر أي إصدار بعد في GitHub Releases</td></tr>';
+        }
+
+        document.getElementById('statDownloads').textContent = totalDl.toLocaleString('en-US');
+        document.getElementById('statDau').textContent = dau.toLocaleString('en-US');
+        document.getElementById('statMau').textContent = mau.toLocaleString('en-US');
+        document.getElementById('statInstalls').textContent = installs.toLocaleString('en-US');
+        document.getElementById('statOpensSub').textContent = `إجمالي مرات الفتح: ${opens.toLocaleString('en-US')}`;
+
+        const chart = document.getElementById('dauChart');
+        chart.innerHTML = '';
+        const maxVal = Math.max(1, ...dayCounts);
+        last7.forEach((d, idx) => {
+          const val = dayCounts[idx] || 0;
+          const pct = Math.max(8, Math.round((val / maxVal) * 100));
+          const col = document.createElement('div');
+          col.className = 'bar-col';
+          col.innerHTML = `
+            <span class="bar-val">${val}</span>
+            <div class="bar-fill" style="height:${pct}%"></div>
+            <span class="bar-date">${d.label}</span>
+          `;
+          chart.appendChild(col);
+        });
+
+        lastSync.textContent = `آخر تحديث: ${new Intl.DateTimeFormat('ar-IQ', { timeStyle: 'short', dateStyle: 'medium' }).format(new Date())}`;
+      }
+
+      async function unlock() {
+        lockScreen.classList.add('hidden');
+        dashboard.classList.remove('hidden');
+        await loadDashboard();
+      }
+
+      pinForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        pinErr.textContent = '';
+        const val = pinInput.value.trim();
+        const h = await sha256(val);
+        if (h === EXPECTED_HASH) {
+          sessionStorage.setItem('mohtawa_owner_ok', '1');
+          pinInput.value = '';
+          await unlock();
+        } else {
+          pinErr.textContent = 'الرمز السري غير صحيح';
+        }
+      });
+
+      document.getElementById('refreshBtn').addEventListener('click', loadDashboard);
+      document.getElementById('lockBtn').addEventListener('click', () => {
+        sessionStorage.removeItem('mohtawa_owner_ok');
+        dashboard.classList.add('hidden');
+        lockScreen.classList.remove('hidden');
+      });
+      document.getElementById('themeBtn').addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme');
+        document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+      });
+
+      if (sessionStorage.getItem('mohtawa_owner_ok') === '1') {
+        unlock();
+      }
+    })();
+  </script>
+</body>
+</html>
