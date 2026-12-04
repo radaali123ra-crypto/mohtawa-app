@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محتوى | تحميل أحدث إصدار للأندرويد</title>
+  <meta name="description" content="تطبيق محتوى لقراءة المانجا العربية ومتابعة المسلسلات بدون إعلانات بجودة عالية حتى 720p HD مع تحديث تلقائي دائم." />
+  <meta name="theme-color" content="#E11D48" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="تطبيق محتوى — المانجا والمسلسلات" />
+  <meta property="og:description" content="حمّل أحدث نسخة من تطبيق محتوى للأندرويد مباشرة من الرابط الدائم المحدّث تلقائياً." />
+  <meta property="og:url" content="https://radaali123ra-crypto.github.io/mohtawa-app/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230B0F1A'/%3E%3Cstop offset='100%25' stop-color='%23181E30'/%3E%3C/linearGradient%3E%3ClinearGradient id='fg' x1='0' y1='0' x2='1' y2='0.7'%3E%3Cstop offset='0%25' stop-color='%23FF2A66'/%3E%3Cstop offset='52%25' stop-color='%23FF4968'/%3E%3Cstop offset='100%25' stop-color='%23FF6F52'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='108' height='108' rx='26' fill='url(%23bg)'/%3E%3Cpath d='M45.5,39.8 Q45.5,33.0 51.1,36.8 L70.9,50.2 Q76.5,54.0 70.9,57.8 L51.1,71.2 Q45.5,75.0 45.5,68.2 Z' fill='none' stroke='%23FFFFFF' stroke-width='4.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M45.0,54.0 L33.5,41.5 C29.5,37.0 32.0,29.0 39.5,32.5 L59.5,49.5 Q64.8,54.0 59.5,58.5 L39.5,75.5 C32.0,79.0 29.5,71.0 33.5,66.5 Z' fill='none' stroke='url(%23fg)' stroke-width='4.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F7FB;
+      --surface: #FFFFFF;
+      --surface-alt: #EEF1F8;
+      --text: #111827;
+      --text-muted: #526077;
+      --border: rgba(17, 24, 39, 0.09);
+      --accent: #E11D48;
+      --accent-soft: rgba(225, 29, 72, 0.11);
+      --accent-2: #FF6F52;
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.12);
+      --amber: #D97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --shadow: 0 20px 50px -18px rgba(15, 23, 42, 0.14);
+      --glow-a: rgba(255, 42, 102, 0.12);
+      --glow-b: rgba(59, 130, 246, 0.10);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #080C16;
+      --surface: #111827;
+      --surface-alt: #182135;
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border: rgba(255, 255, 255, 0.09);
+      --accent: #FF2A66;
+      --accent-soft: rgba(255, 42, 102, 0.16);
+      --accent-2: #FF6F52;
+      --emerald: #10B981;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.65);
+      --glow-a: rgba(255, 42, 102, 0.18);
+      --glow-b: rgba(99, 102, 241, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Tajawal', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(620px circle at 85% 8%, var(--glow-a), transparent 60%),
+        radial-gradient(540px circle at 12% 28%, var(--glow-b), transparent 62%);
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 18px 56px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.22);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: pulse 1.8s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.45; }
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 34px 26px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .app-icon-wrap {
+      width: 124px;
+      height: 124px;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px -12px rgba(255, 42, 102, 0.35);
+      flex-shrink: 0;
+    }
+
+    .hero-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.55rem);
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .version-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(255, 42, 102, 0.24);
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 1.03rem;
+      margin-bottom: 18px;
+      max-width: 58ch;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .meta-chip strong {
+      color: var(--text);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(135deg, #FF2A66, #FF6F52);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 1.04rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 14px 28px -10px rgba(255, 42, 102, 0.55);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:hover:not(.is-disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 34px -10px rgba(255, 42, 102, 0.65);
+    }
+
+    .btn-primary.is-disabled {
+      opacity: 0.55;
+      pointer-events: none;
+      filter: grayscale(0.35);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+
+    .notice-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid rgba(217, 119, 6, 0.24);
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .notice-box.show {
+      display: flex;
+    }
+
+    .notice-box a {
+      color: inherit;
+      text-decoration: underline;
+    }
+
+    .permanent-box {
+      margin-top: 20px;
+      padding: 16px 20px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .permanent-box code {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .changelog-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .changelog-list li {
+      position: relative;
+      padding-right: 18px;
+    }
+
+    .changelog-list li::before {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 9px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+
+    .steps-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-item p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    .step-item strong {
+      color: var(--text);
+      display: block;
+      font-size: 0.96rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .feature-emoji {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .feature-card h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    footer {
+      margin-top: 30px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #111827;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 20;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 26px 18px;
+      }
+      .app-icon-wrap {
+        margin: 0 auto;
+        width: 104px;
+        height: 104px;
+      }
+      .hero-title-row, .meta-row, .cta-row {
+        justify-content: center;
+      }
+      .grid-2, .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient"></div>
+
+  <div class="container">
+    <header class="topbar">
+      <div class="brand-mini">
+        <svg width="30" height="30" viewBox="0 0 108 108" aria-hidden="true">
+          <defs>
+            <linearGradient id="miniBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0B0F1A" />
+              <stop offset="100%" stop-color="#181E30" />
+            </linearGradient>
+            <linearGradient id="miniFg" x1="0" y1="0" x2="1" y2="0.7">
+              <stop offset="0%" stop-color="#FF2A66" />
+              <stop offset="52%" stop-color="#FF4968" />
+              <stop offset="100%" stop-color="#FF6F52" />
+            </linearGradient>
+          </defs>
+          <rect width="108" height="108" rx="26" fill="url(#miniBg)" />
+          <path d="M45.5,39.8 Q45.5,33.0 51.1,36.8 L70.9,50.2 Q76.5,54.0 70.9,57.8 L51.1,71.2 Q45.5,75.0 45.5,68.2 Z" fill="none" stroke="#FFFFFF" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M45.0,54.0 L33.5,41.5 C29.5,37.0 32.0,29.0 39.5,32.5 L59.5,49.5 Q64.8,54.0 59.5,58.5 L39.5,75.5 C32.0,79.0 29.5,71.0 33.5,66.5 Z" fill="none" stroke="url(#miniFg)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>تطبيق محتوى</span>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="live-pill">
+          <span class="live-dot"></span>
+          <span>رابط دائم يتحدّث تلقائياً 24/7</span>
+        </span>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="تبديل المظهر">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">الوضع الليلي</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="app-icon-wrap">
+        <svg viewBox="0 0 108 108" width="100%" height="100%" role="img" aria-label="شعار تطبيق محتوى">
+          <defs>
+            <linearGradient id="heroBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0B0F1A" />
+              <stop offset="100%" stop-color="#181E30" />
+            </linearGradient>
+            <linearGradient id="heroFg" x1="0" y1="0" x2="1" y2="0.7">
+              <stop offset="0%" stop-color="#FF2A66" />
+              <stop offset="52%" stop-color="#FF4968" />
+              <stop offset="100%" stop-color="#FF6F52" />
+            </linearGradient>
+          </defs>
+          <rect width="108" height="108" rx="26" fill="url(#heroBg)" />
+          <path d="M45.5,39.8 Q45.5,33.0 51.1,36.8 L70.9,50.2 Q76.5,54.0 70.9,57.8 L51.1,71.2 Q45.5,75.0 45.5,68.2 Z" fill="none" stroke="#FFFFFF" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
+          <g transform="translate(1.1, 1.4)">
+            <path d="M45.0,54.0 L33.5,41.5 C29.5,37.0 32.0,29.0 39.5,32.5 L59.5,49.5 Q64.8,54.0 59.5,58.5 L39.5,75.5 C32.0,79.0 29.5,71.0 33.5,66.5 Z" fill="none" stroke="rgba(6,9,20,0.35)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <path d="M45.0,54.0 L33.5,41.5 C29.5,37.0 32.0,29.0 39.5,32.5 L59.5,49.5 Q64.8,54.0 59.5,58.5 L39.5,75.5 C32.0,79.0 29.5,71.0 33.5,66.5 Z" fill="none" stroke="url(#heroFg)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <div>
+        <div class="hero-title-row">
+          <h1>تطبيق محتوى</h1>
+          <span class="version-badge" id="versionBadge">جاري التحقق من أحدث نسخة...</span>
+        </div>
+        <p class="hero-sub">
+          تطبيقك الشامل لقراءة المانجا العربية وتحميل الفصول بسرعة فائقة، ومشاهدة المسلسلات بدون إعلانات بجودة عالية مع البحث بالصورة والتحديث التلقائي.
+        </p>
+
+        <div class="meta-row">
+          <div class="meta-chip">النظام: <strong>Android 7.0+</strong></div>
+          <div class="meta-chip">الحجم: <strong id="sizeValue">--</strong></div>
+          <div class="meta-chip">تاريخ النشر: <strong id="dateValue">--</strong></div>
+        </div>
+
+        <div class="cta-row">
+          <a
+            id="downloadBtn"
+            class="btn-primary"
+            href="https://github.com/radaali123ra-crypto/mohtawa-app/releases/latest/download/Mohtawa.apk"
+          >
+            <span>⬇️</span>
+            <span id="downloadLabel">تحميل التطبيق الآن (APK)</span>
+          </a>
+
+          <button id="shareBtn" class="btn-secondary" type="button">
+            <span>🔗</span>
+            <span>نسخ / مشاركة الرابط</span>
+          </button>
+
+          <a
+            class="btn-secondary"
+            href="https://github.com/radaali123ra-crypto/mohtawa-app/releases"
+            target="_blank"
+            rel="noopener"
+          >
+            كل الإصدارات
+          </a>
+        </div>
+
+        <div id="pendingNotice" class="notice-box" role="status">
+          <span>لم يُرفع ملف APK في صفحة الإصدارات بعد — بمجرد نشره سيتفعّل التحميل التلقائي هنا فوراً.</span>
+          <a href="https://github.com/radaali123ra-crypto/mohtawa-app/releases" target="_blank" rel="noopener">فتح صفحة الإصدارات</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="permanent-box">
+      <div>
+        <strong>الرابط الثابت للمشاركة مع الجميع:</strong>
+        <div style="color:var(--text-muted);font-size:0.86rem;">
+          هذا الرابط لا يتغير أبداً ويقوم بتحديث رقم النسخة وملف التحميل تلقائياً مع كل إصدار جديد.
+        </div>
+      </div>
+      <code id="permUrlCode">https://radaali123ra-crypto.github.io/mohtawa-app/</code>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>✨ الجديد في أحدث إصدار</h2>
+        <ul id="changelogList" class="changelog-list">
+          <li>جاري جلب سجل التحديثات المباشر من الخادم...</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>📲 طريقة التثبيت على أندرويد</h2>
+        <ol class="steps-list">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <p><strong>حمّل ملف APK</strong>اضغط على زر «تحميل التطبيق الآن» ليبدأ تنزيل أحدث نسخة موقّعة مباشرة.</p>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <p><strong>اسمح بالتثبيت من هذا المصدر</strong>إذا طلب الهاتف الإذن عند فتح الملف، فعّل خيار «السماح من هذا المصدر» ثم اضغط تثبيت.</p>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <p><strong>تحديثات مستقبلية تلقائية</strong>بمجرد تثبيت التطبيق، سينبّهك تلقائياً بأي إصدار جديد لتحديثه بضغطة زر.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="features-grid">
+      <article class="feature-card">
+        <div class="feature-emoji">📖</div>
+        <h3>مانجا بمصادر عربية ذكية</h3>
+        <p>تصفح وقراءة فورية مع تحويل تلقائي للمصادر العربية عند نقص الفصول، ترجمة فورية للقصة، وتحميل متعدد لقراءة أوفلاين.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-emoji">🎬</div>
+        <h3>مشغل مسلسلات حتى 720p HD</h3>
+        <p>تشغيل سلس بدون إعلانات مع اختيار ذكي للجودة وثبات كامل عند تقديم أو إرجاع المقطع.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-emoji">🔍</div>
+        <h3>بحث بالصورة وأجواء حية</h3>
+        <p>ابحث عن أي مسلسل من لقطة شاشة أو ملصق، واستمتع بوضع ليلي ونهاري تلقائي وفيزياء طقس واقعية.</p>
+      </article>
+    </section>
+
+    <footer>
+      تطبيق محتوى • يعمل هذا الموقع باستضافة دائمة على
+      <a href="https://github.com/radaali123ra-crypto/mohtawa-app" target="_blank" rel="noopener">GitHub Pages</a>
+      ويتحدّث تلقائياً فور صدور أي نسخة جديدة.
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">تم نسخ الرابط الدائم!</div>
+
+  <script>
+    (function () {
+      const API_URL = 'https://api.github.com/repos/radaali123ra-crypto/mohtawa-app/releases/latest';
+      const FALLBACK_APK = 'https://github.com/radaali123ra-crypto/mohtawa-app/releases/latest/download/Mohtawa.apk';
+      const PAGE_URL = 'https://radaali123ra-crypto.github.io/mohtawa-app/';
+
+      const versionBadge = document.getElementById('versionBadge');
+      const sizeValue = document.getElementById('sizeValue');
+      const dateValue = document.getElementById('dateValue');
+      const downloadBtn = document.getElementById('downloadBtn');
+      const downloadLabel = document.getElementById('downloadLabel');
+      const pendingNotice = document.getElementById('pendingNotice');
+      const changelogList = document.getElementById('changelogList');
+      const shareBtn = document.getElementById('shareBtn');
+      const toast = document.getElementById('toast');
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeLabel = document.getElementById('themeLabel');
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        const isDark = theme === 'dark';
+        themeIcon.textContent = isDark ? '☀️' : '🌙';
+        themeLabel.textContent = isDark ? 'الوضع النهاري' : 'الوضع الليلي';
+        try { localStorage.setItem('mohtawa_site_theme', theme); } catch (_) {}
+      }
+
+      const savedTheme = (() => {
+        try { return localStorage.getItem('mohtawa_site_theme'); } catch (_) { return null; }
+      })();
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        applyTheme(savedTheme);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        applyTheme('dark');
+      } else {
+        applyTheme('light');
+      }
+
+      themeToggle.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      });
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toast.classList.remove('show'), 2600);
+      }
+
+      shareBtn.addEventListener('click', async () => {
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: 'تحميل تطبيق محتوى',
+              text: 'رابط تحميل أحدث إصدار من تطبيق محتوى (محدّث تلقائياً):',
+              url: PAGE_URL,
+            });
+            return;
+          } catch (_) {}
+        }
+        try {
+          await navigator.clipboard.writeText(PAGE_URL);
+          showToast('تم نسخ الرابط الدائم بنجاح!');
+        } catch (_) {
+          const inp = document.createElement('input');
+          inp.value = PAGE_URL;
+          document.body.appendChild(inp);
+          inp.select();
+          document.execCommand('copy');
+          document.body.removeChild(inp);
+          showToast('تم نسخ الرابط الدائم!');
+        }
+      });
+
+      function formatSize(bytes) {
+        if (!bytes || bytes <= 0) return '--';
+        return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+      }
+
+      function formatArabicDate(iso) {
+        if (!iso) return '--';
+        try {
+          const d = new Date(iso);
+          return new Intl.DateTimeFormat('ar-IQ', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+          }).format(d);
+        } catch (_) {
+          return iso.slice(0, 10);
+        }
+      }
+
+      function renderChangelog(body) {
+        changelogList.innerHTML = '';
+        const lines = String(body || '')
+          .split(/\r?\n/)
+          .map((l) => l.replace(/^[\s\-*•#]+/, '').trim())
+          .filter((l) => l.length > 0)
+          .slice(0, 8);
+
+        if (lines.length === 0) {
+          const li = document.createElement('li');
+          li.textContent = 'تحسينات عامة في الأداء وثبات التشغيل ومصادر المانجا والمسلسلات.';
+          changelogList.appendChild(li);
+          return;
+        }
+
+        for (const line of lines) {
+          const li = document.createElement('li');
+          li.textContent = line;
+          changelogList.appendChild(li);
+        }
+      }
+
+      async function loadLatestRelease() {
+        try {
+          const res = await fetch(API_URL, {
+            cache: 'no-store',
+            headers: { Accept: 'application/vnd.github+json' },
+          });
+
+          if (res.status === 404) {
+            versionBadge.textContent = 'بانتظار نشر أول إصدار';
+            sizeValue.textContent = 'قريباً';
+            dateValue.textContent = 'قيد النشر';
+            downloadBtn.href = 'https://github.com/radaali123ra-crypto/mohtawa-app/releases';
+            downloadLabel.textContent = 'متابعة صفحة الإصدارات';
+            downloadBtn.classList.add('is-disabled');
+            pendingNotice.classList.add('show');
+            renderChangelog('');
+            return;
+          }
+
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          const tag = data.tag_name || data.name || 'أحدث إصدار';
+          const assets = Array.isArray(data.assets) ? data.assets : [];
+          const apk = assets.find((a) => String(a.name || '').toLowerCase().endsWith('.apk')) || assets[0];
+
+          versionBadge.textContent = 'الإصدار ' + tag;
+          sizeValue.textContent = apk ? formatSize(apk.size) : '--';
+          dateValue.textContent = formatArabicDate(data.published_at || data.created_at);
+
+          if (apk && apk.browser_download_url) {
+            downloadBtn.href = apk.browser_download_url;
+            downloadLabel.textContent = 'تحميل ' + tag + ' (APK)';
+            downloadBtn.classList.remove('is-disabled');
+            pendingNotice.classList.remove('show');
+          } else {
+            downloadBtn.href = FALLBACK_APK;
+            downloadLabel.textContent = 'تحميل ' + tag + ' (APK)';
+          }
+
+          renderChangelog(data.body);
+        } catch (_) {
+          versionBadge.textContent = 'أحدث إصدار متاح';
+          downloadBtn.href = FALLBACK_APK;
+          downloadLabel.textContent = 'تحميل أحدث نسخة (APK)';
+          renderChangelog('');
+        }
+      }
+
+      loadLatestRelease();
+    })();
+  </script>
+</body>
+</html>
